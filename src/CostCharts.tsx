@@ -1,3 +1,4 @@
+import { money } from "./money";
 import { projectCosts } from "./projections";
 import {
   BarChart,
@@ -29,8 +30,8 @@ export default function CostCharts({
       role="img"
       aria-label={
         kind === "projection"
-          ? "Proyección acumulada de computación a 12 meses"
-          : "Coste mensual de computación"
+          ? `Proyección acumulada de computación a 12 meses. Total ${money(data[11].exact)}`
+          : `Coste mensual de computación ${money(data[0].exact)}`
       }
     >
       <ResponsiveContainer width="100%" height="100%">
@@ -52,8 +53,8 @@ export default function CostCharts({
                 border: "1px solid var(--line)",
                 borderRadius: 10,
               }}
-              formatter={(value) => [
-                `$${Number(value).toLocaleString("es-ES", { minimumFractionDigits: 2 })}`,
+              formatter={(_value, _name, item) => [
+                money(item.payload.exact),
                 "Acumulado USD",
               ]}
               labelFormatter={(value) => `Mes ${value}`}
@@ -80,6 +81,7 @@ export default function CostCharts({
             <XAxis dataKey="name" {...axes} />
             <YAxis {...axes} width={65} />
             <Tooltip
+              formatter={() => [money(data[0].exact), "Mensual USD"]}
               contentStyle={{
                 background: "var(--surface)",
                 border: "1px solid var(--line)",
